@@ -1,0 +1,108 @@
+use zenclass;
+
+// ---------- Mentors ----------
+db.mentors.insertMany([
+  { "name": "john", "email": "john111@gmail.com", "mentee_count": 10 },
+  { "name": "jack", "email": "jack007@gmail.com", "mentee_count": 17 },
+  { "name": "adam", "email": "adam001@gmail.com", "mentee_count": 20 }
+]);
+
+// ---------- Users ----------
+db.users.insertMany([
+  { "name": "mike", "email": "mike111@gmail.com", "mentor_id": ObjectId('6922c504a1e4fe19d663b118') },
+  { "name": "lucas", "email": "lucas007@gmail.com", "mentor_id": ObjectId('6922c504a1e4fe19d663b119') },
+  { "name": "harry", "email": "harry001@gmail.com", "mentor_id": ObjectId('6922c504a1e4fe19d663b11a') }
+]);
+
+// ---------- Attendance ----------
+db.attendance.insertMany([
+  { user_id: ObjectId("6922c8c4a1e4fe19d663b11b"), date: ISODate("2020-10-20"), status: "present" },
+  { user_id: ObjectId("6922c8c4a1e4fe19d663b11c"), date: ISODate("2020-10-25"), status: "present" },
+  { user_id: ObjectId("6922c8c4a1e4fe19d663b11d"), date: ISODate("2020-10-28"), status: "absent" }
+]);
+
+// ---------- Topics ----------
+db.topics.insertMany([
+  { topic_name: "HTML & CSS Basics", month: "October", date: ISODate("2020-10-01") },
+  { topic_name: "JavaScript Fundamentals", month: "October", date: ISODate("2020-10-10") },
+  { topic_name: "React Introduction", month: "October", date: ISODate("2020-10-20") }
+]);
+
+// ---------- Tasks ----------
+db.tasks.insertMany([
+  {
+    topic_id: ObjectId("6922cd01a1e4fe19d663b121"), // HTML & CSS Basics
+    task_name: "HTML Forms Assignment",
+    date: ISODate("2020-10-05"),
+    submitted_users: [
+      ObjectId("6922c8c4a1e4fe19d663b11b"), // mike
+      ObjectId("6922c8c4a1e4fe19d663b11c")  // lucas
+    ]
+  },
+  {
+    topic_id: ObjectId("6922cd01a1e4fe19d663b122"), // JavaScript Fundamentals
+    task_name: "JS Loops Practice",
+    date: ISODate("2020-10-12"),
+    submitted_users: [
+      ObjectId("6922c8c4a1e4fe19d663b11c"), // lucas
+      ObjectId("6922c8c4a1e4fe19d663b11d")  // harry
+    ]
+  },
+  {
+    topic_id: ObjectId("6922cd01a1e4fe19d663b123"), // React Introduction
+    task_name: "React Component Project",
+    date: ISODate("2020-10-22"),
+    submitted_users: [
+      ObjectId("6922c8c4a1e4fe19d663b11b"), // mike
+      ObjectId("6922c8c4a1e4fe19d663b11d")  // harry
+    ]
+  }
+]);
+
+// ---------- Codekata ----------
+db.codekata.insertMany([
+  { user_id: ObjectId("6922c8c4a1e4fe19d663b11b"), problems_solved: 45 }, // mike
+  { user_id: ObjectId("6922c8c4a1e4fe19d663b11c"), problems_solved: 60 }, // lucas
+  { user_id: ObjectId("6922c8c4a1e4fe19d663b11d"), problems_solved: 80 }  // harry
+]);
+
+// ---------- Company Drives ----------
+db.company_drives.insertMany([
+  {
+    company_name: "Google",
+    drive_date: ISODate("2020-10-16"),
+    appeared_students: [
+      ObjectId("6922c8c4a1e4fe19d663b11b"), // mike
+      ObjectId("6922c8c4a1e4fe19d663b11c")  // lucas
+    ]
+  },
+  {
+    company_name: "Amazon",
+    drive_date: ISODate("2020-10-20"),
+    appeared_students: [
+      ObjectId("6922c8c4a1e4fe19d663b11b"), // mike
+      ObjectId("6922c8c4a1e4fe19d663b11d")  // harry
+    ]
+  },
+  {
+    company_name: "Microsoft",
+    drive_date: ISODate("2020-10-25"),
+    appeared_students: [
+      ObjectId("6922c8c4a1e4fe19d663b11c"), // lucas
+      ObjectId("6922c8c4a1e4fe19d663b11d")  // harry
+    ]
+  }
+]);
+
+// -------total collections----------
+
+show collections;
+
+attendance
+codekata
+company_drives
+mentors
+tasks
+topics
+users
+-------------------------------------------

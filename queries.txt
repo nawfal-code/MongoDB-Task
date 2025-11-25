@@ -1,0 +1,200 @@
+\\----Q.No:1------
+Find all the topics and tasks which are thought in the month of October
+
+Input:
+     // Input Query — Topics
+          db.topics.find({date: { $gte: ISODate("2020-10-01"), $lte: ISODate("2020-10-31") }}).pretty();
+     
+     //Input Query — Tasks
+          db.tasks.find({ date: { $gte: ISODate("2020-10-01"), $lte: ISODate("2020-10-31") }}).pretty();
+           
+Output:
+
+     //Output-Topics
+          { "_id" : ObjectId("6922cd01a1e4fe19d663b121"), "topic_name" : "HTML & CSS Basics", "month" : "October", "date" : ISODate("2020-10-01") }
+          { "_id" : ObjectId("6922cd01a1e4fe19d663b122"), "topic_name" : "JavaScript Fundamentals", "month" : "October", "date" : ISODate("2020-10-10") }
+          { "_id" : ObjectId("6922cd01a1e4fe19d663b123"), "topic_name" : "React Introduction", "month" : "October", "date" : ISODate("2020-10-20") }
+
+     //output-Tasks
+           { "_id" : ObjectId("6922cd01a1e4fe19d663b121"), "topic_id" : ObjectId("6922cd01a1e4fe19d663b121"), "task_name" : "HTML Forms Assignment", "date" : ISODate("2020-10-05"), "submitted_users" : [ ObjectId("6922c8c4a1e4fe19d663b11b"), ObjectId("6922c8c4a1e4fe19d663b11c") ] }
+           { "_id" : ObjectId("6922cd01a1e4fe19d663b122"), "topic_id" : ObjectId("6922cd01a1e4fe19d663b122"), "task_name" : "JS Loops Practice", "date" : ISODate("2020-10-12"), "submitted_users" : [ ObjectId("6922c8c4a1e4fe19d663b11c"), ObjectId("6922c8c4a1e4fe19d663b11d") ] }
+           { "_id" : ObjectId("6922cd01a1e4fe19d663b123"), "topic_id" : ObjectId("6922cd01a1e4fe19d663b123"), "task_name" : "React Component Project", "date" : ISODate("2020-10-22"), "submitted_users" : [ ObjectId("6922c8c4a1e4fe19d663b11b"), ObjectId("6922c8c4a1e4fe19d663b11d") ] }
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+\\--------Q.No:2----------
+   Find all the company drives which appeared between 15 oct-2020 and 31-oct-2020
+
+
+ Input:
+      db.company_drives.find({drive_date:{$gte:ISODate("2020-10-15"),$lte:ISODate("2020-10-31")}});  
+
+ Output:
+      { "_id" : ObjectId("..."), "company_name" : "Google", "drive_date" : ISODate("2020-10-16"), "appeared_students" : [ ObjectId("6922c8c4a1e4fe19d663b11b"), ObjectId("6922c8c4a1e4fe19d663b11c") ] }
+      { "_id" : ObjectId("..."), "company_name" : "Amazon", "drive_date" : ISODate("2020-10-20"), "appeared_students" : [ ObjectId("6922c8c4a1e4fe19d663b11b"), ObjectId("6922c8c4a1e4fe19d663b11d") ] }
+     { "_id" : ObjectId("..."), "company_name" : "Microsoft", "drive_date" : ISODate("2020-10-25"), "appeared_students" : [ ObjectId("6922c8c4a1e4fe19d663b11c"), ObjectId("6922c8c4a1e4fe19d663b11d") ] }
+
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+\\-----------Q.N0:3---------------------
+    Find all the company drives and students who are appeared for the placement.
+
+
+   Input:
+       db.company_drives.aggregate([
+  {
+    $lookup: {
+      from: "users",
+      localField: "appeared_students",
+      foreignField: "_id",
+      as: "students"
+    }
+  },
+  {
+    $project: {
+      _id: 0,
+      company_name: 1,
+      drive_date: 1,
+      students: {
+        name: 1,
+        email: 1
+      }
+    }
+  }
+])
+
+
+Output:
+
+   {
+  "company_name" : "Google",
+  "drive_date" : ISODate("2020-10-16"),
+  "students" : [
+    { "name" : "mike", "email" : "mike111@gmail.com" },
+    { "name" : "lucas", "email" : "lucas007@gmail.com" }
+  ]
+}
+{
+  "company_name" : "Amazon",
+  "drive_date" : ISODate("2020-10-20"),
+  "students" : [
+    { "name" : "mike", "email" : "mike111@gmail.com" },
+    { "name" : "harry", "email" : "harry001@gmail.com" }
+  ]
+}
+{
+  "company_name" : "Microsoft",
+  "drive_date" : ISODate("2020-10-25"),
+  "students" : [
+    { "name" : "lucas", "email" : "lucas007@gmail.com" },
+    { "name" : "harry", "email" : "harry001@gmail.com" }
+  ]
+}
+
+
+
+-------------------------------------------------------------------------------------------------------------------------------------
+
+\\-----------Q.N0:4---------------------
+Find the number of problems solved by the user in codekata
+
+
+Input:
+   db.codekata.aggregate([
+  {
+    $lookup: {
+      from: "users",
+      localField: "user_id",
+      foreignField: "_id",
+      as: "user_details"
+    }
+  },
+  {
+    $project: {
+      _id: 0,
+      problems_solved: 1,
+      user_details: {
+        name: 1,
+        email: 1
+      }
+    }
+  }
+])
+
+
+Output:
+
+  {
+  "problems_solved" : 45,
+  "user_details" : [
+    { "name" : "mike", "email" : "mike111@gmail.com" }
+  ]
+}
+{
+  "problems_solved" : 60,
+  "user_details" : [
+    { "name" : "lucas", "email" : "lucas007@gmail.com" }
+  ]
+}
+{
+  "problems_solved" : 80,
+  "user_details" : [
+    { "name" : "harry", "email" : "harry001@gmail.com" }
+  ]
+}
+----------------------------------------------------------------------------------------------
+
+\\-------------Q-No-5--------------
+   Find all the mentors with who has the mentee's count more than 15
+
+
+Input:
+
+ db.mentors.find(
+  { mentee_count: { $gt: 15 } },
+  { _id: 0, name: 1, email: 1, mentee_count: 1 }
+)
+
+
+Output:
+
+{ "name" : "jack", "email" : "jack007@gmail.com", "mentee_count" : 17 }
+{ "name" : "adam", "email" : "adam001@gmail.com", "mentee_count" : 20 }
+
+
+-------------------------------------------------------------------------------------------------------------------
+
+\\------------------Q-No-6---------------------------
+   Find the number of users who are absent and task is not submitted  between 15 oct-2020 and 31-oct-2020
+
+
+Input:
+  db.attendance.aggregate([
+  {
+    $match: {
+      date: { $gte: ISODate("2020-10-15"), $lte: ISODate("2020-10-31") },
+      status: "absent"
+    }
+  },
+  {
+    $lookup: {
+      from: "tasks",
+      localField: "user_id",
+      foreignField: "submitted_users",
+      as: "submitted_tasks"
+    }
+  },
+  {
+    $match: {
+      submitted_tasks: { $size: 0 }   // no tasks submitted
+    }
+  },
+  {
+    $count: "absent_and_no_task"
+  }
+])
+
+
+Output:
+
+  { "absent_and_no_task" : 1 }
+--------------------------------------------------------------------------------------------------------------------------
